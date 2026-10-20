@@ -1,0 +1,24 @@
+# Rahasia (jangan pernah di-commit)
+.env
+*.env
+!.env.example
+
+# Laravel
+laravel-app/vendor/
+laravel-app/node_modules/
+laravel-app/storage/*.key
+laravel-app/public/build/
+laravel-app/public/hot
+
+# Python
+ml-service/venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sistem dan editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
