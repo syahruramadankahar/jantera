@@ -1,21 +1,36 @@
-# Rahasia (jangan pernah di-commit)
+# Rahasia & konfigurasi lingkungan (jangan pernah di-commit)
 .env
 *.env
+laravel-app/.env
+ml-service/.env
 !.env.example
+!laravel-app/.env.example
+
+# Basis data lokal & hasil uji
+*.sqlite*
+laravel-app/.phpunit.result.cache
+laravel-app/.phpunit.cache/
 
 # Laravel
 laravel-app/vendor/
 laravel-app/node_modules/
 laravel-app/storage/*.key
+laravel-app/storage/framework/views/*.php
 laravel-app/public/build/
 laravel-app/public/hot
 
 # Python
-ml-service/venv/
 .venv/
+ml-service/.venv/
+ml-service/venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Arsip & log sementara
+*.rar
+*.zip
+*.log
 
 # Sistem dan editor
 .DS_Store

@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'ml_service' => [
+        'url' => env('PREDICTION_API_URL', (env('ML_SERVICE_URL', 'http://127.0.0.1:8001') . '/predict')),
+        'timeout' => env('ML_SERVICE_TIMEOUT', 5),
+    ],
+
 ];

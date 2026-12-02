@@ -1,0 +1,1119 @@
+{
+  "best_model_name": "Regresi Logistik (Logistic Regression)",
+  "selection_reason": "Regresi Logistik (Logistic Regression) secara objektif terpilih sebagai model klasifikasi terbaik dengan Akurasi tertinggi (85.48%), F1-Score tertinggi (83.46%), ROC-AUC tertinggi (91.45%), dan Spesifisitas tertinggi (90.24%) pada validasi silang Stratified 5-Fold. Dalam operasional triase antrean poli jantung (Kasus C2), akurasi saja tidak cukup; sistem wajib meminimalkan False Negative (hanya 28 kasus dari 303 pasien) agar pasien berisiko tinggi segera ditempatkan pada antrean Prioritas (Kategori A) dan tidak salah masuk ke antrean reguler. Selain itu, Regresi Logistik menghasilkan False Positive paling sedikit (16 kasus) sehingga antrean prioritas tidak overload, serta memiliki koefisien linier yang sangat transparan dan dapat diaudit secara medis (Explainable AI).",
+  "best_model": {
+    "key": "logistic_regression",
+    "name": "Regresi Logistik (Baseline)",
+    "display_name": "Regresi Logistik (Logistic Regression)",
+    "hyperparams": "solver=lbfgs, max_iter=1000, C=1.0",
+    "type": "Linear Classifier",
+    "accuracy": 85.48,
+    "recall": 79.86,
+    "specificity": 90.24,
+    "precision": 87.4,
+    "f1_score": 83.46,
+    "roc_auc": 91.45,
+    "composite_score": 82.67,
+    "confusion_matrix": {
+      "tn": 148,
+      "fp": 16,
+      "fn": 28,
+      "tp": 111,
+      "matrix": [
+        [
+          148,
+          16
+        ],
+        [
+          28,
+          111
+        ]
+      ]
+    },
+    "selection_rationale": "Regresi Logistik (Logistic Regression) secara objektif terpilih sebagai model klasifikasi terbaik dengan Akurasi tertinggi (85.48%), F1-Score tertinggi (83.46%), ROC-AUC tertinggi (91.45%), dan Spesifisitas tertinggi (90.24%) pada validasi silang Stratified 5-Fold. Dalam operasional triase antrean poli jantung (Kasus C2), akurasi saja tidak cukup; sistem wajib meminimalkan False Negative (hanya 28 kasus dari 303 pasien) agar pasien berisiko tinggi segera ditempatkan pada antrean Prioritas (Kategori A) dan tidak salah masuk ke antrean reguler. Selain itu, Regresi Logistik menghasilkan False Positive paling sedikit (16 kasus) sehingga antrean prioritas tidak overload, serta memiliki koefisien linier yang sangat transparan dan dapat diaudit secara medis (Explainable AI)."
+  },
+  "models_comparison": [
+    {
+      "key": "logistic_regression",
+      "name": "Regresi Logistik (Baseline)",
+      "display_name": "Regresi Logistik (Logistic Regression)",
+      "hyperparams": "solver=lbfgs, max_iter=1000, C=1.0",
+      "type": "Linear Classifier",
+      "accuracy": 85.48,
+      "recall": 79.86,
+      "specificity": 90.24,
+      "precision": 87.4,
+      "f1_score": 83.46,
+      "roc_auc": 91.45,
+      "composite_score": 82.67,
+      "confusion_matrix": {
+        "tn": 148,
+        "fp": 16,
+        "fn": 28,
+        "tp": 111,
+        "matrix": [
+          [
+            148,
+            16
+          ],
+          [
+            28,
+            111
+          ]
+        ]
+      },
+      "is_best": true,
+      "rank": 1
+    },
+    {
+      "key": "svm_rbf",
+      "name": "Support Vector Machine (RBF)",
+      "display_name": "Support Vector Machine (RBF Kernel)",
+      "hyperparams": "kernel=rbf, C=1.0, probability=True",
+      "type": "Kernel / Margin Classifier",
+      "accuracy": 84.49,
+      "recall": 80.58,
+      "specificity": 87.8,
+      "precision": 84.85,
+      "f1_score": 82.66,
+      "roc_auc": 90.3,
+      "composite_score": 82.53,
+      "confusion_matrix": {
+        "tn": 144,
+        "fp": 20,
+        "fn": 27,
+        "tp": 112,
+        "matrix": [
+          [
+            144,
+            20
+          ],
+          [
+            27,
+            112
+          ]
+        ]
+      },
+      "is_best": false,
+      "rank": 2
+    },
+    {
+      "key": "knn",
+      "name": "K-Nearest Neighbors (KNN)",
+      "display_name": "K-Nearest Neighbors (KNN)",
+      "hyperparams": "n_neighbors=7, weights=uniform",
+      "type": "Instance-based Classifier",
+      "accuracy": 83.83,
+      "recall": 79.14,
+      "specificity": 87.8,
+      "precision": 84.62,
+      "f1_score": 81.78,
+      "roc_auc": 89.11,
+      "composite_score": 81.48,
+      "confusion_matrix": {
+        "tn": 144,
+        "fp": 20,
+        "fn": 29,
+        "tp": 110,
+        "matrix": [
+          [
+            144,
+            20
+          ],
+          [
+            29,
+            110
+          ]
+        ]
+      },
+      "is_best": false,
+      "rank": 3
+    },
+    {
+      "key": "random_forest",
+      "name": "Random Forest",
+      "display_name": "Random Forest (Ensemble)",
+      "hyperparams": "n_estimators=100, max_depth=6",
+      "type": "Ensemble Learning",
+      "accuracy": 83.5,
+      "recall": 79.14,
+      "specificity": 87.2,
+      "precision": 83.97,
+      "f1_score": 81.48,
+      "roc_auc": 91.42,
+      "composite_score": 81.32,
+      "confusion_matrix": {
+        "tn": 143,
+        "fp": 21,
+        "fn": 29,
+        "tp": 110,
+        "matrix": [
+          [
+            143,
+            21
+          ],
+          [
+            29,
+            110
+          ]
+        ]
+      },
+      "is_best": false,
+      "rank": 4
+    },
+    {
+      "key": "decision_tree",
+      "name": "Pohon Keputusan (Decision Tree)",
+      "display_name": "Pohon Keputusan (Decision Tree)",
+      "hyperparams": "max_depth=4, criterion=gini",
+      "type": "Tree-based",
+      "accuracy": 77.23,
+      "recall": 68.35,
+      "specificity": 84.76,
+      "precision": 79.17,
+      "f1_score": 73.36,
+      "roc_auc": 79.32,
+      "composite_score": 72.79,
+      "confusion_matrix": {
+        "tn": 139,
+        "fp": 25,
+        "fn": 44,
+        "tp": 95,
+        "matrix": [
+          [
+            139,
+            25
+          ],
+          [
+            44,
+            95
+          ]
+        ]
+      },
+      "is_best": false,
+      "rank": 5
+    }
+  ],
+  "models": [
+    {
+      "key": "logistic_regression",
+      "name": "Regresi Logistik (Baseline)",
+      "display_name": "Regresi Logistik (Logistic Regression)",
+      "hyperparams": "solver=lbfgs, max_iter=1000, C=1.0",
+      "type": "Linear Classifier",
+      "accuracy": 85.48,
+      "recall": 79.86,
+      "specificity": 90.24,
+      "precision": 87.4,
+      "f1_score": 83.46,
+      "roc_auc": 91.45,
+      "composite_score": 82.67,
+      "confusion_matrix": {
+        "tn": 148,
+        "fp": 16,
+        "fn": 28,
+        "tp": 111,
+        "matrix": [
+          [
+            148,
+            16
+          ],
+          [
+            28,
+            111
+          ]
+        ]
+      },
+      "is_best": true,
+      "rank": 1
+    },
+    {
+      "key": "svm_rbf",
+      "name": "Support Vector Machine (RBF)",
+      "display_name": "Support Vector Machine (RBF Kernel)",
+      "hyperparams": "kernel=rbf, C=1.0, probability=True",
+      "type": "Kernel / Margin Classifier",
+      "accuracy": 84.49,
+      "recall": 80.58,
+      "specificity": 87.8,
+      "precision": 84.85,
+      "f1_score": 82.66,
+      "roc_auc": 90.3,
+      "composite_score": 82.53,
+      "confusion_matrix": {
+        "tn": 144,
+        "fp": 20,
+        "fn": 27,
+        "tp": 112,
+        "matrix": [
+          [
+            144,
+            20
+          ],
+          [
+            27,
+            112
+          ]
+        ]
+      },
+      "is_best": false,
+      "rank": 2
+    },
+    {
+      "key": "knn",
+      "name": "K-Nearest Neighbors (KNN)",
+      "display_name": "K-Nearest Neighbors (KNN)",
+      "hyperparams": "n_neighbors=7, weights=uniform",
+      "type": "Instance-based Classifier",
+      "accuracy": 83.83,
+      "recall": 79.14,
+      "specificity": 87.8,
+      "precision": 84.62,
+      "f1_score": 81.78,
+      "roc_auc": 89.11,
+      "composite_score": 81.48,
+      "confusion_matrix": {
+        "tn": 144,
+        "fp": 20,
+        "fn": 29,
+        "tp": 110,
+        "matrix": [
+          [
+            144,
+            20
+          ],
+          [
+            29,
+            110
+          ]
+        ]
+      },
+      "is_best": false,
+      "rank": 3
+    },
+    {
+      "key": "random_forest",
+      "name": "Random Forest",
+      "display_name": "Random Forest (Ensemble)",
+      "hyperparams": "n_estimators=100, max_depth=6",
+      "type": "Ensemble Learning",
+      "accuracy": 83.5,
+      "recall": 79.14,
+      "specificity": 87.2,
+      "precision": 83.97,
+      "f1_score": 81.48,
+      "roc_auc": 91.42,
+      "composite_score": 81.32,
+      "confusion_matrix": {
+        "tn": 143,
+        "fp": 21,
+        "fn": 29,
+        "tp": 110,
+        "matrix": [
+          [
+            143,
+            21
+          ],
+          [
+            29,
+            110
+          ]
+        ]
+      },
+      "is_best": false,
+      "rank": 4
+    },
+    {
+      "key": "decision_tree",
+      "name": "Pohon Keputusan (Decision Tree)",
+      "display_name": "Pohon Keputusan (Decision Tree)",
+      "hyperparams": "max_depth=4, criterion=gini",
+      "type": "Tree-based",
+      "accuracy": 77.23,
+      "recall": 68.35,
+      "specificity": 84.76,
+      "precision": 79.17,
+      "f1_score": 73.36,
+      "roc_auc": 79.32,
+      "composite_score": 72.79,
+      "confusion_matrix": {
+        "tn": 139,
+        "fp": 25,
+        "fn": 44,
+        "tp": 95,
+        "matrix": [
+          [
+            139,
+            25
+          ],
+          [
+            44,
+            95
+          ]
+        ]
+      },
+      "is_best": false,
+      "rank": 5
+    }
+  ],
+  "feature_importances": [
+    {
+      "code": "ca",
+      "name": "Jumlah Pembuluh Darah Utama (Fluoroskopi)",
+      "unit": "Skala 0-3",
+      "clinical_insight": "Penyumbatan pembuluh darah (>0) berkorelasi linear kuat dengan risiko kritis iskemia miokard",
+      "importance_score": 1.5476,
+      "sub_features": [
+        {
+          "name": "kategorikal__ca_0.0",
+          "weight": -1.5476
+        },
+        {
+          "name": "kategorikal__ca_1.0",
+          "weight": 0.3498
+        },
+        {
+          "name": "kategorikal__ca_2.0",
+          "weight": 0.9211
+        },
+        {
+          "name": "kategorikal__ca_3.0",
+          "weight": 0.2711
+        }
+      ]
+    },
+    {
+      "code": "cp",
+      "name": "Tipe Nyeri Dada (Chest Pain)",
+      "unit": "Skala 1-4",
+      "clinical_insight": "Tipe 4 (Asymptomatic / Silent Ischemia) merupakan prediktor risiko penyempitan pembuluh darah tertinggi",
+      "importance_score": 1.1712,
+      "sub_features": [
+        {
+          "name": "kategorikal__cp_1.0",
+          "weight": -0.7005
+        },
+        {
+          "name": "kategorikal__cp_2.0",
+          "weight": 0.1232
+        },
+        {
+          "name": "kategorikal__cp_3.0",
+          "weight": -0.5997
+        },
+        {
+          "name": "kategorikal__cp_4.0",
+          "weight": 1.1712
+        }
+      ]
+    },
+    {
+      "code": "thal",
+      "name": "Hasil Uji Beban Thallium (Stress Test)",
+      "unit": "Skala 3, 6, 7",
+      "clinical_insight": "Defek reversibel (kategori 7) mengindikasikan iskemia miokard aktif saat beban fisik",
+      "importance_score": 0.8026,
+      "sub_features": [
+        {
+          "name": "kategorikal__thal_3.0",
+          "weight": -0.4566
+        },
+        {
+          "name": "kategorikal__thal_6.0",
+          "weight": -0.3518
+        },
+        {
+          "name": "kategorikal__thal_7.0",
+          "weight": 0.8026
+        }
+      ]
+    },
+    {
+      "code": "sex",
+      "name": "Jenis Kelamin Pasien",
+      "unit": "Kategori (1=L / 0=P)",
+      "clinical_insight": "Pasien laki-laki memiliki rasio prevalensi PJK lebih tinggi pada sampel populasi uji",
+      "importance_score": 0.6692,
+      "sub_features": [
+        {
+          "name": "kategorikal__sex_0.0",
+          "weight": -0.6692
+        },
+        {
+          "name": "kategorikal__sex_1.0",
+          "weight": 0.6635
+        }
+      ]
+    },
+    {
+      "code": "slope",
+      "name": "Kemiringan Puncak Segmen ST Latihan",
+      "unit": "Skala 1-3",
+      "clinical_insight": "Kemiringan flat (datar) menandakan respons repolarisasi abnormal saat uji beban fisik",
+      "importance_score": 0.5388,
+      "sub_features": [
+        {
+          "name": "kategorikal__slope_1.0",
+          "weight": -0.4777
+        },
+        {
+          "name": "kategorikal__slope_2.0",
+          "weight": 0.5388
+        },
+        {
+          "name": "kategorikal__slope_3.0",
+          "weight": -0.0668
+        }
+      ]
+    },
+    {
+      "code": "oldpeak",
+      "name": "Depresi Segmen ST Latihan vs Istirahat",
+      "unit": "mm",
+      "clinical_insight": "Depresi segmen ST yang semakin dalam mencerminkan indikasi stres iskemia miokard yang lebih kuat",
+      "importance_score": 0.4559,
+      "sub_features": [
+        {
+          "name": "numerik__oldpeak",
+          "weight": 0.4559
+        }
+      ]
+    },
+    {
+      "code": "thalach",
+      "name": "Denyut Jantung Maksimum yang Dicapai",
+      "unit": "bpm",
+      "clinical_insight": "Kapasitas denyut puncak rendah menandakan penurunan cadangan pompa ventrikel jantung",
+      "importance_score": 0.3909,
+      "sub_features": [
+        {
+          "name": "numerik__thalach",
+          "weight": -0.3909
+        }
+      ]
+    },
+    {
+      "code": "trestbps",
+      "name": "Tekanan Darah Sistolik Istirahat",
+      "unit": "mm Hg",
+      "clinical_insight": "Hipertensi istirahat meningkatkan beban kerja mekanis dinding ventrikel kiri",
+      "importance_score": 0.3907,
+      "sub_features": [
+        {
+          "name": "numerik__trestbps",
+          "weight": 0.3907
+        }
+      ]
+    },
+    {
+      "code": "exang",
+      "name": "Angina yang Diinduksi Latihan Fisik",
+      "unit": "Biner (1=Ya / 0=Tidak)",
+      "clinical_insight": "Timbulnya nyeri angina saat aktivitas fisik menandakan ketidakseimbangan suplai oksigen miokard",
+      "importance_score": 0.344,
+      "sub_features": [
+        {
+          "name": "kategorikal__exang_0.0",
+          "weight": -0.344
+        },
+        {
+          "name": "kategorikal__exang_1.0",
+          "weight": 0.3383
+        }
+      ]
+    },
+    {
+      "code": "restecg",
+      "name": "Elektrokardiogram (EKG) Istirahat",
+      "unit": "Skala 0-2",
+      "clinical_insight": "Kelainan gelombang ST-T mengindikasikan abnormalitas repolarisasi awal",
+      "importance_score": 0.2563,
+      "sub_features": [
+        {
+          "name": "kategorikal__restecg_0.0",
+          "weight": -0.2563
+        },
+        {
+          "name": "kategorikal__restecg_1.0",
+          "weight": 0.0814
+        },
+        {
+          "name": "kategorikal__restecg_2.0",
+          "weight": 0.1692
+        }
+      ]
+    },
+    {
+      "code": "chol",
+      "name": "Kadar Kolesterol Serum Total",
+      "unit": "mg/dl",
+      "clinical_insight": "Kadar kolesterol berkaitan erat dengan pembentukan plak aterosklerosis arteri koroner",
+      "importance_score": 0.1918,
+      "sub_features": [
+        {
+          "name": "numerik__chol",
+          "weight": 0.1918
+        }
+      ]
+    },
+    {
+      "code": "age",
+      "name": "Usia Pasien",
+      "unit": "Tahun",
+      "clinical_insight": "Pertambahan usia berkontribusi linier pada penurunan elastisitas dinding pembuluh darah",
+      "importance_score": 0.1444,
+      "sub_features": [
+        {
+          "name": "numerik__age",
+          "weight": -0.1444
+        }
+      ]
+    },
+    {
+      "code": "fbs",
+      "name": "Gula Darah Puasa > 120 mg/dl",
+      "unit": "Biner (1=Ya / 0=Tidak)",
+      "clinical_insight": "Hiperglikemia puasa merupakan komorbiditas vaskular utama",
+      "importance_score": 0.1439,
+      "sub_features": [
+        {
+          "name": "kategorikal__fbs_0.0",
+          "weight": 0.1382
+        },
+        {
+          "name": "kategorikal__fbs_1.0",
+          "weight": -0.1439
+        }
+      ]
+    }
+  ],
+  "top_clinical_factors": [
+    {
+      "code": "ca",
+      "name": "Jumlah Pembuluh Darah Utama (Fluoroskopi)",
+      "unit": "Skala 0-3",
+      "clinical_insight": "Penyumbatan pembuluh darah (>0) berkorelasi linear kuat dengan risiko kritis iskemia miokard",
+      "importance_score": 1.5476,
+      "sub_features": [
+        {
+          "name": "kategorikal__ca_0.0",
+          "weight": -1.5476
+        },
+        {
+          "name": "kategorikal__ca_1.0",
+          "weight": 0.3498
+        },
+        {
+          "name": "kategorikal__ca_2.0",
+          "weight": 0.9211
+        },
+        {
+          "name": "kategorikal__ca_3.0",
+          "weight": 0.2711
+        }
+      ]
+    },
+    {
+      "code": "cp",
+      "name": "Tipe Nyeri Dada (Chest Pain)",
+      "unit": "Skala 1-4",
+      "clinical_insight": "Tipe 4 (Asymptomatic / Silent Ischemia) merupakan prediktor risiko penyempitan pembuluh darah tertinggi",
+      "importance_score": 1.1712,
+      "sub_features": [
+        {
+          "name": "kategorikal__cp_1.0",
+          "weight": -0.7005
+        },
+        {
+          "name": "kategorikal__cp_2.0",
+          "weight": 0.1232
+        },
+        {
+          "name": "kategorikal__cp_3.0",
+          "weight": -0.5997
+        },
+        {
+          "name": "kategorikal__cp_4.0",
+          "weight": 1.1712
+        }
+      ]
+    },
+    {
+      "code": "thal",
+      "name": "Hasil Uji Beban Thallium (Stress Test)",
+      "unit": "Skala 3, 6, 7",
+      "clinical_insight": "Defek reversibel (kategori 7) mengindikasikan iskemia miokard aktif saat beban fisik",
+      "importance_score": 0.8026,
+      "sub_features": [
+        {
+          "name": "kategorikal__thal_3.0",
+          "weight": -0.4566
+        },
+        {
+          "name": "kategorikal__thal_6.0",
+          "weight": -0.3518
+        },
+        {
+          "name": "kategorikal__thal_7.0",
+          "weight": 0.8026
+        }
+      ]
+    },
+    {
+      "code": "sex",
+      "name": "Jenis Kelamin Pasien",
+      "unit": "Kategori (1=L / 0=P)",
+      "clinical_insight": "Pasien laki-laki memiliki rasio prevalensi PJK lebih tinggi pada sampel populasi uji",
+      "importance_score": 0.6692,
+      "sub_features": [
+        {
+          "name": "kategorikal__sex_0.0",
+          "weight": -0.6692
+        },
+        {
+          "name": "kategorikal__sex_1.0",
+          "weight": 0.6635
+        }
+      ]
+    },
+    {
+      "code": "slope",
+      "name": "Kemiringan Puncak Segmen ST Latihan",
+      "unit": "Skala 1-3",
+      "clinical_insight": "Kemiringan flat (datar) menandakan respons repolarisasi abnormal saat uji beban fisik",
+      "importance_score": 0.5388,
+      "sub_features": [
+        {
+          "name": "kategorikal__slope_1.0",
+          "weight": -0.4777
+        },
+        {
+          "name": "kategorikal__slope_2.0",
+          "weight": 0.5388
+        },
+        {
+          "name": "kategorikal__slope_3.0",
+          "weight": -0.0668
+        }
+      ]
+    },
+    {
+      "code": "oldpeak",
+      "name": "Depresi Segmen ST Latihan vs Istirahat",
+      "unit": "mm",
+      "clinical_insight": "Depresi segmen ST yang semakin dalam mencerminkan indikasi stres iskemia miokard yang lebih kuat",
+      "importance_score": 0.4559,
+      "sub_features": [
+        {
+          "name": "numerik__oldpeak",
+          "weight": 0.4559
+        }
+      ]
+    },
+    {
+      "code": "thalach",
+      "name": "Denyut Jantung Maksimum yang Dicapai",
+      "unit": "bpm",
+      "clinical_insight": "Kapasitas denyut puncak rendah menandakan penurunan cadangan pompa ventrikel jantung",
+      "importance_score": 0.3909,
+      "sub_features": [
+        {
+          "name": "numerik__thalach",
+          "weight": -0.3909
+        }
+      ]
+    },
+    {
+      "code": "trestbps",
+      "name": "Tekanan Darah Sistolik Istirahat",
+      "unit": "mm Hg",
+      "clinical_insight": "Hipertensi istirahat meningkatkan beban kerja mekanis dinding ventrikel kiri",
+      "importance_score": 0.3907,
+      "sub_features": [
+        {
+          "name": "numerik__trestbps",
+          "weight": 0.3907
+        }
+      ]
+    },
+    {
+      "code": "exang",
+      "name": "Angina yang Diinduksi Latihan Fisik",
+      "unit": "Biner (1=Ya / 0=Tidak)",
+      "clinical_insight": "Timbulnya nyeri angina saat aktivitas fisik menandakan ketidakseimbangan suplai oksigen miokard",
+      "importance_score": 0.344,
+      "sub_features": [
+        {
+          "name": "kategorikal__exang_0.0",
+          "weight": -0.344
+        },
+        {
+          "name": "kategorikal__exang_1.0",
+          "weight": 0.3383
+        }
+      ]
+    },
+    {
+      "code": "restecg",
+      "name": "Elektrokardiogram (EKG) Istirahat",
+      "unit": "Skala 0-2",
+      "clinical_insight": "Kelainan gelombang ST-T mengindikasikan abnormalitas repolarisasi awal",
+      "importance_score": 0.2563,
+      "sub_features": [
+        {
+          "name": "kategorikal__restecg_0.0",
+          "weight": -0.2563
+        },
+        {
+          "name": "kategorikal__restecg_1.0",
+          "weight": 0.0814
+        },
+        {
+          "name": "kategorikal__restecg_2.0",
+          "weight": 0.1692
+        }
+      ]
+    },
+    {
+      "code": "chol",
+      "name": "Kadar Kolesterol Serum Total",
+      "unit": "mg/dl",
+      "clinical_insight": "Kadar kolesterol berkaitan erat dengan pembentukan plak aterosklerosis arteri koroner",
+      "importance_score": 0.1918,
+      "sub_features": [
+        {
+          "name": "numerik__chol",
+          "weight": 0.1918
+        }
+      ]
+    },
+    {
+      "code": "age",
+      "name": "Usia Pasien",
+      "unit": "Tahun",
+      "clinical_insight": "Pertambahan usia berkontribusi linier pada penurunan elastisitas dinding pembuluh darah",
+      "importance_score": 0.1444,
+      "sub_features": [
+        {
+          "name": "numerik__age",
+          "weight": -0.1444
+        }
+      ]
+    },
+    {
+      "code": "fbs",
+      "name": "Gula Darah Puasa > 120 mg/dl",
+      "unit": "Biner (1=Ya / 0=Tidak)",
+      "clinical_insight": "Hiperglikemia puasa merupakan komorbiditas vaskular utama",
+      "importance_score": 0.1439,
+      "sub_features": [
+        {
+          "name": "kategorikal__fbs_0.0",
+          "weight": 0.1382
+        },
+        {
+          "name": "kategorikal__fbs_1.0",
+          "weight": -0.1439
+        }
+      ]
+    }
+  ],
+  "transformed_features_importance": [
+    {
+      "transformed_feature": "kategorikal__ca_0.0",
+      "weight": -1.5476,
+      "abs_weight": 1.5476
+    },
+    {
+      "transformed_feature": "kategorikal__cp_4.0",
+      "weight": 1.1712,
+      "abs_weight": 1.1712
+    },
+    {
+      "transformed_feature": "kategorikal__ca_2.0",
+      "weight": 0.9211,
+      "abs_weight": 0.9211
+    },
+    {
+      "transformed_feature": "kategorikal__thal_7.0",
+      "weight": 0.8026,
+      "abs_weight": 0.8026
+    },
+    {
+      "transformed_feature": "kategorikal__cp_1.0",
+      "weight": -0.7005,
+      "abs_weight": 0.7005
+    },
+    {
+      "transformed_feature": "kategorikal__sex_0.0",
+      "weight": -0.6692,
+      "abs_weight": 0.6692
+    },
+    {
+      "transformed_feature": "kategorikal__sex_1.0",
+      "weight": 0.6635,
+      "abs_weight": 0.6635
+    },
+    {
+      "transformed_feature": "kategorikal__cp_3.0",
+      "weight": -0.5997,
+      "abs_weight": 0.5997
+    },
+    {
+      "transformed_feature": "kategorikal__slope_2.0",
+      "weight": 0.5388,
+      "abs_weight": 0.5388
+    },
+    {
+      "transformed_feature": "kategorikal__slope_1.0",
+      "weight": -0.4777,
+      "abs_weight": 0.4777
+    },
+    {
+      "transformed_feature": "kategorikal__thal_3.0",
+      "weight": -0.4566,
+      "abs_weight": 0.4566
+    },
+    {
+      "transformed_feature": "numerik__oldpeak",
+      "weight": 0.4559,
+      "abs_weight": 0.4559
+    },
+    {
+      "transformed_feature": "numerik__thalach",
+      "weight": -0.3909,
+      "abs_weight": 0.3909
+    },
+    {
+      "transformed_feature": "numerik__trestbps",
+      "weight": 0.3907,
+      "abs_weight": 0.3907
+    },
+    {
+      "transformed_feature": "kategorikal__thal_6.0",
+      "weight": -0.3518,
+      "abs_weight": 0.3518
+    }
+  ],
+  "subgroup_evaluation": {
+    "gender": [
+      {
+        "group": "Pria (sex = 1)",
+        "samples_count": 206,
+        "percentage_of_total": 68.0,
+        "accuracy": 83.01,
+        "recall": 81.58,
+        "specificity": 84.78,
+        "precision": 86.92,
+        "f1_score": 84.16,
+        "confusion_matrix": {
+          "tn": 78,
+          "fp": 14,
+          "fn": 21,
+          "tp": 93
+        }
+      },
+      {
+        "group": "Wanita (sex = 0)",
+        "samples_count": 97,
+        "percentage_of_total": 32.0,
+        "accuracy": 90.72,
+        "recall": 72.0,
+        "specificity": 97.22,
+        "precision": 90.0,
+        "f1_score": 80.0,
+        "confusion_matrix": {
+          "tn": 70,
+          "fp": 2,
+          "fn": 7,
+          "tp": 18
+        }
+      }
+    ],
+    "age_group": [
+      {
+        "group": "Usia Muda/Dewasa (< 55 tahun)",
+        "samples_count": 143,
+        "percentage_of_total": 47.2,
+        "accuracy": 88.11,
+        "recall": 77.27,
+        "specificity": 92.93,
+        "precision": 82.93,
+        "f1_score": 80.0,
+        "confusion_matrix": {
+          "tn": 92,
+          "fp": 7,
+          "fn": 10,
+          "tp": 34
+        }
+      },
+      {
+        "group": "Usia Lanjut (>= 55 tahun)",
+        "samples_count": 160,
+        "percentage_of_total": 52.8,
+        "accuracy": 83.12,
+        "recall": 81.05,
+        "specificity": 86.15,
+        "precision": 89.53,
+        "f1_score": 85.08,
+        "confusion_matrix": {
+          "tn": 56,
+          "fp": 9,
+          "fn": 18,
+          "tp": 77
+        }
+      }
+    ]
+  },
+  "threshold_analysis": [
+    {
+      "threshold": 0.3,
+      "is_default": false,
+      "accuracy": 79.54,
+      "recall": 88.49,
+      "specificity": 71.95,
+      "precision": 72.78,
+      "f1_score": 79.87,
+      "tn": 118,
+      "fp": 46,
+      "fn": 16,
+      "tp": 123,
+      "predicted_priority_count": 169,
+      "predicted_regular_count": 134
+    },
+    {
+      "threshold": 0.35,
+      "is_default": false,
+      "accuracy": 82.51,
+      "recall": 86.33,
+      "specificity": 79.27,
+      "precision": 77.92,
+      "f1_score": 81.91,
+      "tn": 130,
+      "fp": 34,
+      "fn": 19,
+      "tp": 120,
+      "predicted_priority_count": 154,
+      "predicted_regular_count": 149
+    },
+    {
+      "threshold": 0.4,
+      "is_default": false,
+      "accuracy": 83.5,
+      "recall": 83.45,
+      "specificity": 83.54,
+      "precision": 81.12,
+      "f1_score": 82.27,
+      "tn": 137,
+      "fp": 27,
+      "fn": 23,
+      "tp": 116,
+      "predicted_priority_count": 143,
+      "predicted_regular_count": 160
+    },
+    {
+      "threshold": 0.45,
+      "is_default": false,
+      "accuracy": 84.16,
+      "recall": 80.58,
+      "specificity": 87.2,
+      "precision": 84.21,
+      "f1_score": 82.35,
+      "tn": 143,
+      "fp": 21,
+      "fn": 27,
+      "tp": 112,
+      "predicted_priority_count": 133,
+      "predicted_regular_count": 170
+    },
+    {
+      "threshold": 0.5,
+      "is_default": true,
+      "accuracy": 85.48,
+      "recall": 79.86,
+      "specificity": 90.24,
+      "precision": 87.4,
+      "f1_score": 83.46,
+      "tn": 148,
+      "fp": 16,
+      "fn": 28,
+      "tp": 111,
+      "predicted_priority_count": 127,
+      "predicted_regular_count": 176
+    },
+    {
+      "threshold": 0.55,
+      "is_default": false,
+      "accuracy": 85.81,
+      "recall": 78.42,
+      "specificity": 92.07,
+      "precision": 89.34,
+      "f1_score": 83.52,
+      "tn": 151,
+      "fp": 13,
+      "fn": 30,
+      "tp": 109,
+      "predicted_priority_count": 122,
+      "predicted_regular_count": 181
+    },
+    {
+      "threshold": 0.6,
+      "is_default": false,
+      "accuracy": 84.82,
+      "recall": 76.26,
+      "specificity": 92.07,
+      "precision": 89.08,
+      "f1_score": 82.17,
+      "tn": 151,
+      "fp": 13,
+      "fn": 33,
+      "tp": 106,
+      "predicted_priority_count": 119,
+      "predicted_regular_count": 184
+    },
+    {
+      "threshold": 0.65,
+      "is_default": false,
+      "accuracy": 83.17,
+      "recall": 71.94,
+      "specificity": 92.68,
+      "precision": 89.29,
+      "f1_score": 79.68,
+      "tn": 152,
+      "fp": 12,
+      "fn": 39,
+      "tp": 100,
+      "predicted_priority_count": 112,
+      "predicted_regular_count": 191
+    },
+    {
+      "threshold": 0.7,
+      "is_default": false,
+      "accuracy": 82.84,
+      "recall": 69.78,
+      "specificity": 93.9,
+      "precision": 90.65,
+      "f1_score": 78.86,
+      "tn": 154,
+      "fp": 10,
+      "fn": 42,
+      "tp": 97,
+      "predicted_priority_count": 107,
+      "predicted_regular_count": 196
+    }
+  ],
+  "dataset_info": {
+    "name": "Cleveland Heart Disease Dataset (UCI ML Repository)",
+    "sample_size": 303,
+    "features_count": 13,
+    "target_distribution": {
+      "reguler_class_0": 164,
+      "prioritas_class_1": 139
+    },
+    "validation_strategy": "Stratified 5-Fold Cross-Validation (shuffle=True, random_state=42)"
+  },
+  "metadata": {
+    "generated_at": "2026-11-26 06:00:12",
+    "pipeline_preprocessing": "Numerik: SimpleImputer(median) + StandardScaler; Kategorikal: SimpleImputer(modus) + OneHotEncoder"
+  }
+}
