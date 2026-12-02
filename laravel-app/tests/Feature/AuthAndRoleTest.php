@@ -126,9 +126,11 @@ class AuthAndRoleTest extends TestCase
     {
         $nurse = User::where('email', 'sari.demo@jantera.local')->first();
 
-        $response = $this->actingAs($nurse)->get('/admin/dashboard');
-        $response->assertRedirect(route('perawat.dashboard'));
-        $response->assertSessionHas('error');
+        foreach (['/admin/dashboard', '/admin/perawat', '/admin/informasi-sistem'] as $adminRoute) {
+            $response = $this->actingAs($nurse)->get($adminRoute);
+            $response->assertRedirect(route('perawat.dashboard'));
+            $response->assertSessionHas('error');
+        }
     }
 
     /**

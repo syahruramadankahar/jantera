@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Perawat;
 
 use App\Http\Controllers\Controller;
 use App\Models\Queue;
+use App\Services\PredictionApiService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -93,6 +94,8 @@ class QueueHistoryController extends Controller
             return response()->json($queue);
         }
 
-        return view('perawat.antrean.hasil', compact('queue'));
+        $allFactors = PredictionApiService::resolveFactorsForExamination($queue->examination);
+
+        return view('perawat.antrean.hasil', compact('queue', 'allFactors'));
     }
 }

@@ -305,6 +305,10 @@ class AdminWorkflowTest extends TestCase
         $testAdmin->refresh();
         $this->assertEquals('Nama Baru Profile Test', $testAdmin->name);
         $this->assertEquals($newAdminEmail, $testAdmin->email);
+        $this->assertDatabaseHas('audit_logs', [
+            'user_id' => $testAdmin->id,
+            'action'  => 'update_profile',
+        ]);
 
         $newNurseEmail = "profile.nurse.updated.{$suffix}@jantera.local";
         $responseUpdateNurse = $this->actingAs($testNurse)->put(route('profile.update'), [
@@ -314,6 +318,10 @@ class AdminWorkflowTest extends TestCase
         $responseUpdateNurse->assertRedirect(route('profile.edit'));
         $testNurse->refresh();
         $this->assertEquals($newNurseEmail, $testNurse->email);
+        $this->assertDatabaseHas('audit_logs', [
+            'user_id' => $testNurse->id,
+            'action'  => 'update_profile',
+        ]);
 
         // 2b. Ditolak jika email sudah dipakai akun lain
         $responseDupEmail = $this->actingAs($testNurse)->put(route('profile.update'), [
@@ -348,8 +356,13 @@ class AdminWorkflowTest extends TestCase
 
         $testAdmin->refresh();
         $this->assertTrue(Hash::check('NewPasswordBaru123!', $testAdmin->password));
+        $this->assertDatabaseHas('audit_logs', [
+            'user_id' => $testAdmin->id,
+            'action'  => 'update_password',
+        ]);
 
-        // Bersihkan data pengguna uji
+        // Bersihkan data pengguna uji dan log uji
+        AuditLog::whereIn('user_id', [$testAdmin->id, $testNurse->id])->delete();
         $testAdmin->delete();
         $testNurse->delete();
     }
@@ -445,7 +458,9 @@ class AdminWorkflowTest extends TestCase
         }
         $this->assertNotNull($queue);
 
-        $newCategory = ($queue->queue_category === 'A') ? 'B' : 'A';
+        $originalCategory = $queue->queue_category;
+        $originalStatus = $queue->status;
+        $newCategory = ($originalCategory === 'A') ? 'B' : 'A';
 
         $response = $this->actingAs($admin)->put(route('admin.antrean.update', $queue->id), [
             'queue_category' => $newCategory,
@@ -466,9 +481,20 @@ class AdminWorkflowTest extends TestCase
             'entity_id' => $queue->id,
         ]);
 
-        // Kembalikan ke status semula
-        $queue->status = 'generated';
+        // Kembalikan kategori & status ke keadaan semula agar data demo tidak berubah
+        $queue->queue_category = $originalCategory;
+        $queue->status = $originalStatus;
         $queue->save();
+        if ($queue->examination) {
+            $queue->examination->queue_category = $originalCategory;
+            $queue->examination->save();
+        }
+        AuditLog::where('user_id', $admin->id)
+            ->where('action', 'update_queue')
+            ->where('entity_id', $queue->id)
+            ->latest('id')
+            ->limit(1)
+            ->delete();
     }
 
     /**

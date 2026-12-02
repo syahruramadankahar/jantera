@@ -22,6 +22,17 @@
         </div>
     </div>
 
+    @if($errors->any())
+        <div class="p-4 rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] border-l-4 border-l-[#DC2626] text-xs text-[#991B1B] space-y-1 shadow-sm">
+            <div class="font-bold text-sm">Pembaruan Data Antrean Gagal</div>
+            <ul class="list-disc list-inside space-y-0.5 font-semibold">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <!-- ========================================================================= -->
     <!-- 2 KOLOM DI BAGIAN ATAS: BAR CHART & DONUT CHART                           -->
     <!-- ========================================================================= -->

@@ -122,7 +122,7 @@
     <!-- ========================================================================= -->
     <!-- MODAL PENDAFTARAN PASIEN BARU (SIMULASI) & INPUT 13 DATA REKAM MEDIS      -->
     <!-- ========================================================================= -->
-    <div id="registerPatientModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/50 overflow-y-auto {{ $errors->any() ? '' : 'hidden' }}">
+    <div id="registerPatientModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/50 overflow-y-auto {{ ($errors->any() && !old('patient_id')) ? '' : 'hidden' }}">
         <div class="relative w-[95%] sm:w-full max-w-4xl bg-white rounded-2xl border border-[#E8ECEB] shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
             
             <!-- Modal Header (Sticky Top) -->
@@ -796,6 +796,20 @@
 <script>
     let searchResultsData = [];
 
+    function escapeHtml(text) {
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function openRegisterPatientModalFromSearch() {
+        const q = (document.getElementById('searchInput')?.value || '').trim();
+        openRegisterPatientModal(q);
+    }
+
     function triggerSearch() {
         const query = document.getElementById('searchInput').value.trim();
         const container = document.getElementById('patientListContainer');
@@ -809,8 +823,20 @@
 
         if (!query) {
             container.innerHTML = `
-                <div class="p-8 text-center text-xs text-[#0F1E1D] font-medium">
-                    Silakan masukkan NIK Pasien, ID Pasien, atau Nama Pasien untuk mencari data.
+                <div class="p-8 text-center flex flex-col items-center justify-center">
+                    <div class="w-12 h-12 rounded-2xl bg-[#E6F7F4] text-[#006A63] flex items-center justify-center mb-3 border border-[#00B9AD]/30">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </div>
+                    <h4 class="font-bold text-[#0F1E1D] text-sm">Kata Kunci Pencarian Kosong</h4>
+                    <p class="text-xs text-[#3C4947] mt-1 max-w-md font-medium">
+                        Silakan masukkan NIK Pasien, ID Pasien, atau Nama Pasien untuk mencari data, atau daftarkan pasien simulasi baru.
+                    </p>
+                    <button type="button"
+                            onclick="openRegisterPatientModal()"
+                            class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00B9AD] hover:bg-[#008F85] text-white text-xs font-bold shadow-sm transition duration-150 btn-hover-lift">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                        <span>Daftar Pasien Baru (Simulasi)</span>
+                    </button>
                 </div>
             `;
             countLabel.innerText = 'Silakan masukkan kata kunci';
@@ -829,6 +855,7 @@
             .then(data => {
                 searchResultsData = data;
                 if (data.length === 0) {
+                    const safeQuery = escapeHtml(query);
                     countLabel.innerText = 'Tidak ada pasien ditemukan';
                     container.innerHTML = `
                         <div class="p-10 text-center flex flex-col items-center justify-center">
@@ -837,10 +864,10 @@
                             </div>
                             <h4 class="font-bold text-[#0F1E1D] text-sm">Pasien Belum Terdaftar</h4>
                             <p class="text-xs text-[#3C4947] mt-1 max-w-md font-medium">
-                                Tidak ada data pasien simulasi yang cocok dengan pencarian "<strong>${query}</strong>". Ingin mendaftarkan pasien baru?
+                                Tidak ada data pasien simulasi yang cocok dengan pencarian "<strong>${safeQuery}</strong>". Ingin mendaftarkan pasien baru?
                             </p>
                             <button type="button"
-                                    onclick="openRegisterPatientModal('${query}')"
+                                    onclick="openRegisterPatientModalFromSearch()"
                                     class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00B9AD] hover:bg-[#008F85] text-white text-xs font-bold shadow-sm transition duration-150 btn-hover-lift">
                                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
                                 <span>Daftar Pasien Baru (Simulasi)</span>
@@ -862,11 +889,11 @@
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="font-bold text-sm text-[#0F1E1D] font-mono whitespace-nowrap">NIK: ${patient.masked_nik}</span>
+                                        <span class="font-bold text-sm text-[#0F1E1D] font-mono whitespace-nowrap">NIK: ${escapeHtml(patient.masked_nik)}</span>
                                         <span class="text-xs text-[#00B9AD] hidden sm:inline">•</span>
-                                        <span class="font-mono text-xs font-extrabold text-[#006A63] whitespace-nowrap">ID: ${patient.patient_code}</span>
+                                        <span class="font-mono text-xs font-extrabold text-[#006A63] whitespace-nowrap">ID: ${escapeHtml(patient.patient_code)}</span>
                                         <span class="text-xs text-[#00B9AD] hidden sm:inline">•</span>
-                                        <span class="text-xs font-bold text-[#0F1E1D] whitespace-nowrap">${patient.display_name}</span>
+                                        <span class="text-xs font-bold text-[#0F1E1D] whitespace-nowrap">${escapeHtml(patient.display_name)}</span>
                                     </div>
                                     <div class="mt-1 flex items-center gap-2 flex-wrap">
                                         <span class="inline-flex items-center gap-1 text-[11px] text-[#006A63] bg-[#E6F7F4] px-2.5 py-0.5 rounded-full font-bold border border-[#00B9AD]/30" style="white-space: nowrap;">

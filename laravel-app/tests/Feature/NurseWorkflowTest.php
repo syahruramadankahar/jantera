@@ -27,6 +27,8 @@ class NurseWorkflowTest extends TestCase
         $response->assertSee('Selamat datang, Sari Dewi!');
         $response->assertSee('ANTREAN DIPROSES HARI INI');
         $response->assertSee('TOTAL PASIEN SIMULASI TERSEDIA');
+        $response->assertSee('Data simulasi dari UCI Cleveland');
+        $response->assertDontSee('terenkripsi');
         $response->assertSee('Status Layanan Lokal');
         $response->assertSee('janteraPageLoader', false);
         $response->assertSee('sidebarToggleBtn', false);
@@ -77,6 +79,13 @@ class NurseWorkflowTest extends TestCase
                 ]
             ]
         ]);
+
+        // Verifikasi pencarian via nama, kode RM-xxxx, dan NIK 16 digit utuh
+        foreach (['Budi Santoso', 'RM-0001', '3201011805650001'] as $keyword) {
+            $res = $this->actingAs($nurse)->get(route('perawat.antrean.search', ['q' => $keyword]));
+            $res->assertStatus(200);
+            $res->assertJsonFragment(['patient_code' => 'RM-0001']);
+        }
     }
 
     /**
@@ -241,6 +250,17 @@ class NurseWorkflowTest extends TestCase
         // Pastikan TIDAK ADA teks persentase probabilitas model atau vonis penyakit klinis
         $response->assertDontSee('model_probability');
         $response->assertDontSee('Tingkat Keparahan Penyakit:');
+
+        // Verifikasi riwayat lama dengan factor_contributions null tetap aman dibuka detailnya
+        $legacyQueue = Queue::whereHas('examination', function ($q) use ($nurse) {
+            $q->where('user_id', $nurse->id)->whereNull('factor_contributions');
+        })->latest('id')->first();
+        if ($legacyQueue) {
+            $legacyResponse = $this->actingAs($nurse)->get(route('perawat.antrean.riwayat.show', $legacyQueue->id));
+            $legacyResponse->assertStatus(200);
+            $legacyResponse->assertSee('Kontribusi Seluruh 13 Atribut Klinis pada Kategori Antrean');
+            $legacyResponse->assertSee('13 Atribut Dianalisis');
+        }
     }
 
     /**

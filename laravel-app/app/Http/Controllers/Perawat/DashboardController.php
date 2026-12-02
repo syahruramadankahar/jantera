@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Perawat;
 use App\Http\Controllers\Controller;
 use App\Models\Patient;
 use App\Models\Queue;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller

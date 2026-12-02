@@ -23,6 +23,17 @@
         </div>
     </div>
 
+    @if($errors->any())
+        <div class="p-4 rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] border-l-4 border-l-[#DC2626] text-xs text-[#991B1B] space-y-1 shadow-sm">
+            <div class="font-bold text-sm">Validasi Data Akun Perawat Gagal</div>
+            <ul class="list-disc list-inside space-y-0.5 font-semibold">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <!-- 3 Kartu Ringkasan Metrik Akun -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <!-- 1. Total Akun (Netral Primer) -->
@@ -438,8 +449,27 @@
         document.getElementById('deleteModal').classList.add('hidden');
     }
 
-    // Client-side Instant Filter for Nurse Table Rows
+    // Client-side Instant Filter & Query Param Modal Support
     document.addEventListener('DOMContentLoaded', function() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('open_modal') === 'create') {
+            openCreateModal();
+        }
+        const editId = params.get('edit_id');
+        if (editId) {
+            fetch(`{{ url('/admin/perawat') }}/${encodeURIComponent(editId)}/edit`, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+                .then(res => res.ok ? res.json() : null)
+                .then(nurse => {
+                    if (nurse && nurse.id) openEditModal(nurse);
+                })
+                .catch(() => {});
+        }
+
         const filterInput = document.getElementById('adminNurseTableFilter');
         const tableBody = document.getElementById('adminNurseTableBody');
         if (filterInput && tableBody) {

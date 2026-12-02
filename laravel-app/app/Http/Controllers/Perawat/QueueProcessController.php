@@ -147,11 +147,7 @@ class QueueProcessController extends Controller
             $probability = $prediction['probability'] ?? 0.5000;
             $allFactors = !empty($prediction['all_factors']) ? $prediction['all_factors'] : null;
 
-            $todayCount = Queue::where('queue_category', $queueCategory)
-                ->onEffectiveDate(today())
-                ->count();
-            $sequence = str_pad($todayCount + 1, 3, '0', STR_PAD_LEFT);
-            $queueNumber = "{$queueCategory}-{$sequence}";
+            $queueNumber = $this->generateNextQueueNumber($queueCategory);
 
             [$patient, $queue] = DB::transaction(function () use ($patientCode, $maskedNik, $validated, $queueCategory, $queueNumber, $modelClass, $probability, $allFactors) {
                 $newPatient = Patient::create([
@@ -395,11 +391,7 @@ class QueueProcessController extends Controller
         $allFactors = !empty($prediction['all_factors']) ? $prediction['all_factors'] : null;
 
         // 3. Generate Nomor Antrean Harian (Format: A-001 / B-001 berdasarkan urutan hari ini)
-        $todayCount = Queue::where('queue_category', $queueCategory)
-            ->onEffectiveDate(today())
-            ->count();
-        $sequence = str_pad($todayCount + 1, 3, '0', STR_PAD_LEFT);
-        $queueNumber = "{$queueCategory}-{$sequence}";
+        $queueNumber = $this->generateNextQueueNumber($queueCategory);
 
         // 4. Simpan Data Secara Transaksional (DB::transaction)
         $queue = DB::transaction(function () use ($patient, $validated, $queueCategory, $queueNumber, $modelClass, $probability, $allFactors) {
@@ -483,10 +475,27 @@ class QueueProcessController extends Controller
     }
 
     /**
-     * Helper profil atribut klinis berbasis rekam medis elektronik pasien.
+     * Generate nomor antrean harian unik per kategori (A-001, B-001, dst.).
      */
-    private function getClinicalProfileForPatient(Patient $patient): array
+    protected function generateNextQueueNumber(string $queueCategory): string
     {
-        return $patient->clinical_profile;
+        $existingNumbers = Queue::where('queue_category', $queueCategory)
+            ->onEffectiveDate(today())
+            ->pluck('queue_number');
+
+        $nextSeq = $existingNumbers->count() + 1;
+        foreach ($existingNumbers as $num) {
+            if (preg_match('/-(\d+)$/', (string) $num, $matches)) {
+                $nextSeq = max($nextSeq, ((int) $matches[1]) + 1);
+            }
+        }
+
+        $queueNumber = sprintf('%s-%03d', $queueCategory, $nextSeq);
+        while ($existingNumbers->contains($queueNumber)) {
+            $nextSeq++;
+            $queueNumber = sprintf('%s-%03d', $queueCategory, $nextSeq);
+        }
+
+        return $queueNumber;
     }
 }

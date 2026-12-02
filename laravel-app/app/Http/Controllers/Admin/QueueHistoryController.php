@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\AuditLog;
 use App\Models\Queue;
 use App\Services\AuditLogService;
 use App\Services\PredictionApiService;
