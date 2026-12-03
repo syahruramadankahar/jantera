@@ -1,6 +1,6 @@
 # JANTERA: Aplikasi Web Evaluasi Risiko Penyakit Jantung untuk Membantu Prioritisasi Pemeriksaan Lanjutan di Poli Jantung RS Jantung Pratama Sentosa
 
-Proyek Akhir Mata Kuliah Kapita Selekta (`B10CKP02405`) — **Jalur C (AI Prediktif)**, **Kasus C2**, **Kelompok 1**.
+Proyek Akhir Mata Kuliah Kapita Selekta (`B10CKP02405`) - **Jalur C (AI Prediktif)**, **Kasus C2**, **Kelompok 1**.
 
 > **Peringatan Klinis Permanen:**  
 > **JANTERA** adalah prototipe akademik berbasis data publik dan simulasi. Hasil prediksi sistem **bukan diagnosis medis**, **belum tervalidasi secara klinis**, dan **tidak boleh digunakan untuk pengambilan keputusan klinis atau tata laksana pasien nyata**. Label target `num = 1–4` pada dataset asli merepresentasikan indikasi penyempitan pembuluh darah angiografi (> 50% diameter) yang dibinerisasi untuk simulasi prioritisasi antrean, **bukan** tingkat keparahan penyakit pasien.
@@ -20,14 +20,14 @@ Proyek Akhir Mata Kuliah Kapita Selekta (`B10CKP02405`) — **Jalur C (AI Predik
 
 Poli jantung menghadapi kepadatan kunjungan yang memerlukan penapisan awal untuk menentukan urutan pemeriksaan lanjutan. **JANTERA** dikembangkan sebagai prototipe sistem informasi triase berbasis evaluasi 13 atribut klinis untuk membantu mengelompokkan pasien simulasi ke dalam kategori antrean **`Prioritas (A)`** atau **`Reguler (B)`** beserta penerbitan nomor antrean berurut (`A-001`, `B-001`, dst.) dan pencatatan jejak audit (_audit log_).
 
-Sesuai karakteristik **Kasus C2 (data berukuran kecil — 303 observasi)**, fokus penelitian dan rekayasa sistem meliputi:
+Sesuai karakteristik **Kasus C2 (data berukuran kecil - 303 observasi)**, fokus penelitian dan rekayasa sistem meliputi:
 
 1. **Validasi Silang yang Ketat:** Seluruh kandidat model dievaluasi menggunakan **Stratified 5-Fold Cross-Validation** (`shuffle=True`, `random_state=42`) agar estimasi kinerja tetap stabil dan tidak bias oleh pemisahan acak tunggal.
 2. **Transparansi & Interpretasi Kontribusi Seluruh 13 Atribut Klinis:**
    - Pada halaman **Hasil Evaluasi Antrean** Perawat, sistem menampilkan **kontribusi matematis seluruh 13 atribut klinis** pasien secara terurut dari dampak absolut terbesar ke terkecil (`all_factors` dari pipeline Regresi Logistik FastAPI, tersimpan ke `examinations.factor_contributions` dengan fallback deterministik untuk riwayat lama).
    - Dilengkapi batang indikator visual arah **`Prioritas (A)`** (`+`, oranye) vs **`Reguler (B)`** (`-`, hijau toska) serta **kotak keterangan cara membaca (anti-salah tafsir)** agar tidak disalahartikan sebagai hubungan sebab-akibat atau diagnosis medis.
 3. **Evaluasi Kinerja per Subkelompok:** Menguji konsistensi performa model berdasarkan subkelompok **jenis kelamin** (Pria `n = 206` vs. Wanita `n = 97`) dan **kelompok usia** (`< 55 tahun` `n = 143` vs. `>= 55 tahun` `n = 160`).
-4. **Simulasi Ambang Keputusan (*Decision Threshold*) Interaktif:** Halaman **Informasi Sistem** Admin menyediakan *slider* simulasi ambang (`0,30–0,70`) untuk meninjau perubahan Sensitivitas (Recall), Spesifisitas, *False Negative* (FN), *False Positive* (FP), dan estimasi jumlah antrean kategori A/B secara interaktif dari `model_comparison.json`.
+4. **Simulasi Ambang Keputusan (_Decision Threshold_) Interaktif:** Halaman **Informasi Sistem** Admin menyediakan _slider_ simulasi ambang (`0,30–0,70`) untuk meninjau perubahan Sensitivitas (Recall), Spesifisitas, _False Negative_ (FN), _False Positive_ (FP), dan estimasi jumlah antrean kategori A/B secara interaktif dari `model_comparison.json`.
 5. **Keterbatasan Data & Etika:** Membahas secara terbuka keterbatasan ukuran sampel (303 baris), ketimpangan proporsi subkelompok, konteks historis dataset (Cleveland, 1989), serta batas penggunaan sistem hanya sebagai alat bantu simulasi akademik (dengan peringatan klinis permanen pada halaman prediksi/evaluasi dan nomor NIK fiktif 16 digit utuh tanpa sensor bintang).
 
 ---
@@ -55,17 +55,17 @@ Laravel 12 (Autentikasi, RBAC Admin/Perawat, Validasi, Eloquent, Audit Log)
 
 Seluruh versi berikut diverifikasi langsung dari lingkungan pengembangan dan berkas konfigurasi repositori (`composer.json`, `composer.lock`, `package.json`, `ml-service/requirements.txt`, dan `.venv`):
 
-| Komponen                     | Teknologi                                    | Versi Aktual / Terkonfigurasi                                                                                                    |
-| ---------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **Runtime PHP**              | PHP                                          | `8.5.11` (`composer.json`: `^8.2`)                                                                                               |
-| **Backend Web Framework**    | Laravel Framework                            | `12.70.0` (`composer.json`: `^12.0`)                                                                                             |
-| **Paket UI & Komponen**      | Laravel Blade & Tailwind CSS                 | Blade Templates & Vanilla JS *(catatan: `livewire/livewire` `v4.4.7` masih tercantum di `composer.json`/`composer.lock`, namun seluruh antarmuka aktif dibangun menggunakan Blade + Tailwind CSS + JavaScript tanpa komponen Livewire)* |
-| **Styling & Frontend Build** | Tailwind CSS, Vite, Node.js / npm            | Tailwind CSS `^4.0.0` (Play CDN pada layout Blade & `@tailwindcss/vite` `^4.0.0`), Vite `^6.0.11`, Node `v24.10.0`, npm `11.6.1` |
-| **Visualisasi Data**         | Grafik Bar & Donut Dinamis                   | Grafik SVG & CSS dinamis terintegrasi Blade (tanpa ketergantungan eksternal tambahan)                                            |
-| **Basis Data**               | MySQL / MariaDB (serta SQLite lokal)         | MariaDB `10.4.32` (XAMPP lokal); `DB_CONNECTION` dikonfigurasi lewat `.env`                                                      |
-| **Runtime ML**               | Python                                       | `3.14.5` (virtual environment `.venv` di root `jantera/`)                                                                        |
-| **API Inferensi ML**         | FastAPI, Uvicorn, Pydantic, HTTPX            | FastAPI `0.162.4`, Uvicorn `0.54.0`, Pydantic `2.14.3`, HTTPX `0.28.1`                                                           |
-| **Pustaka Machine Learning** | scikit-learn, pandas, numpy, joblib, IPython | scikit-learn `1.9.1`, pandas `3.1.1`, numpy `2.5.4`, joblib `1.6.0`, IPython `9.18.1`                                            |
+| Komponen                     | Teknologi                                    | Versi Aktual / Terkonfigurasi                                                                                                                                                                                                           |
+| ---------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Runtime PHP**              | PHP                                          | `8.5.11` (`composer.json`: `^8.2`)                                                                                                                                                                                                      |
+| **Backend Web Framework**    | Laravel Framework                            | `12.70.0` (`composer.json`: `^12.0`)                                                                                                                                                                                                    |
+| **Paket UI & Komponen**      | Laravel Blade & Tailwind CSS                 | Blade Templates & Vanilla JS _(catatan: `livewire/livewire` `v4.4.7` masih tercantum di `composer.json`/`composer.lock`, namun seluruh antarmuka aktif dibangun menggunakan Blade + Tailwind CSS + JavaScript tanpa komponen Livewire)_ |
+| **Styling & Frontend Build** | Tailwind CSS, Vite, Node.js / npm            | Tailwind CSS `^4.0.0` (Play CDN pada layout Blade & `@tailwindcss/vite` `^4.0.0`), Vite `^6.0.11`, Node `v24.10.0`, npm `11.6.1`                                                                                                        |
+| **Visualisasi Data**         | Grafik Bar & Donut Dinamis                   | Grafik SVG & CSS dinamis terintegrasi Blade (tanpa ketergantungan eksternal tambahan)                                                                                                                                                   |
+| **Basis Data**               | MySQL / MariaDB (serta SQLite lokal)         | MariaDB `10.4.32` (XAMPP lokal); `DB_CONNECTION` dikonfigurasi lewat `.env`                                                                                                                                                             |
+| **Runtime ML**               | Python                                       | `3.14.5` (virtual environment `.venv` di root `jantera/`)                                                                                                                                                                               |
+| **API Inferensi ML**         | FastAPI, Uvicorn, Pydantic, HTTPX            | FastAPI `0.162.4`, Uvicorn `0.54.0`, Pydantic `2.14.3`, HTTPX `0.28.1`                                                                                                                                                                  |
+| **Pustaka Machine Learning** | scikit-learn, pandas, numpy, joblib, IPython | scikit-learn `1.9.1`, pandas `3.1.1`, numpy `2.5.4`, joblib `1.6.0`, IPython `9.18.1`                                                                                                                                                   |
 
 ---
 
@@ -73,7 +73,7 @@ Seluruh versi berikut diverifikasi langsung dari lingkungan pengembangan dan ber
 
 ### Dataset
 
-- **Nama & Subset:** UCI Heart Disease — Subset Cleveland (`ml-service/data/heart_cleveland.csv`)
+- **Nama & Subset:** UCI Heart Disease - Subset Cleveland (`ml-service/data/heart_cleveland.csv`)
 - **Ukuran & Atribut:** `303` observasi (`164` kelas `0` / Reguler; `139` kelas `1` / Prioritas), `13` atribut klinis (`age`, `sex`, `cp`, `trestbps`, `chol`, `fbs`, `restecg`, `thalach`, `exang`, `oldpeak`, `slope`, `ca`, `thal`), ID Dataset: `45`
 - **Sumber:** <https://archive.ics.uci.edu/dataset/45/heart-disease>
 - **Lisensi:** Creative Commons Attribution 4.0 International (**CC BY 4.0**)
@@ -254,12 +254,12 @@ Biarkan terminal `ml-service` tetap berjalan, lalu buka terminal baru di `janter
 
 ## Status Proyek (Sesuai Rencana Kerja Pertemuan 10–16)
 
-- [x] **Pertemuan 10:** Pembagian peran anggota dan penyusunan rencana kerja tim
-- [x] **Pertemuan 11:** Penyusunan proposal awal (2 halaman)
-- [x] **Pertemuan 12:** Draf rancangan awal, diagram arsitektur/sistem, dan catatan etika data
-- [x] **Pertemuan 13:** Draf topik, eksperimen model baseline, dan umpan balik sejawat
-- [x] **Pertemuan 14:** Rancangan proposal, komparasi 5 model klasifikasi, uji kinerja per subkelompok, dan prototipe aplikasi web + ML berjalan
-- [ ] **Pertemuan 15–16:** Finalisasi paket luaran akhir, pengisian lengkap berkas portofolio di `docs/`, dan presentasi akhir
+- **Pertemuan 10:** Pembagian peran anggota dan penyusunan rencana kerja tim
+- **Pertemuan 11:** Penyusunan proposal awal (2 halaman)
+- **Pertemuan 12:** Draf rancangan awal, diagram arsitektur/sistem, dan catatan etika data
+- **Pertemuan 13:** Draf topik, eksperimen model baseline, dan umpan balik sejawat
+- **Pertemuan 14:** Rancangan proposal, komparasi 5 model klasifikasi, uji kinerja per subkelompok, dan prototipe aplikasi web + ML berjalan
+- **Pertemuan 15–16:** Finalisasi paket luaran akhir, pengisian lengkap berkas portofolio di `docs/`, dan presentasi akhir
 
 ---
 
@@ -268,10 +268,10 @@ Biarkan terminal `ml-service` tetap berjalan, lalu buka terminal baru di `janter
 - **Alat yang digunakan:** Gemini, Antigravity AI, dan Google Stitch.
 - **Bagian yang dibantu:** Pembuatan _wireframe_ dan referensi desain antarmuka awal pada tahap perancangan (Google Stitch), penyusunan kerangka teks akademik, _refactoring_ tata letak antarmuka UI (Blade & Tailwind CSS), penyusunan skrip komparasi 5 model klasifikasi, simulasi _threshold_, dan evaluasi subkelompok pada Python, serta penyusunan dokumentasi `README.md`.
 - **Cara verifikasi:**
-  1. Menjalankan ulang seluruh sel `ml-service/EDA_JANTERA.ipynb` dan skrip `ml-service/train_model.py` secara mandiri.
-  2. Mencocokkan seluruh angka metrik, _confusion matrix_, bobot fitur, dan hasil subkelompok dengan keluaran `ml-service/model_comparison.json`.
+  1. Menjalankan ulang sel `ml-service/EDA_JANTERA.ipynb` dan skrip `ml-service/train_model.py` secara mandiri.
+  2. Mencocokkan angka metrik, _confusion matrix_, bobot fitur, dan hasil subkelompok dengan keluaran `ml-service/model_comparison.json`.
   3. Menjalankan rangkaian pengujian otomatis (`php artisan test` di `laravel-app` dan `python test_client.py` di `ml-service`).
-  4. Menguji langsung seluruh alur operasional aplikasi di `localhost` (login RBAC Admin/Perawat, evaluasi triase 13 atribut, penerbitan antrean A/B, riwayat, statistik, dan halaman informasi sistem).
+  4. Menguji langsung alur operasional aplikasi di `localhost` (login RBAC Admin/Perawat, evaluasi triase 13 atribut, penerbitan antrean A/B, riwayat, statistik, dan halaman informasi sistem).
 
 ---
 
